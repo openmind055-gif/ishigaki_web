@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>エーテル・ミニマリズム | 石垣の海と空</title>
+    
+    <!-- Google Fonts: Shippori Mincho -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#A2C4CE',
+                        background: '#FFFFFF',
+                        surface: '#F7FAFA',
+                        text: '#5E6D72',
+                        muted: '#D1E0E5',
+                        accent: '#8BB0BD',
+                    },
+                    fontFamily: {
+                        serif: ['"Shippori Mincho"', '"Yu Mincho"', 'serif'],
+                    },
+                    spacing: {
+                        'xs': '8px',
+                        'sm': '24px',
+                        'md': '64px',
+                        'lg': '120px',
+                        'xl': '240px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: var(--font-serif);
+            color: theme('colors.text');
+            background-color: theme('colors.background');
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Typography (Vertical text) */
+        .writing-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+        }
+
+        /* Hide scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.muted');
+            border-radius: 4px;
+        }
+
+        /* Parallax Hero Mask */
+        .hero-mask {
+            mask-image: radial-gradient(ellipse 60% 60% at center, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 80%);
+            -webkit-mask-image: radial-gradient(ellipse 60% 60% at center, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 80%);
+        }
+
+        /* Fade-in animation classes */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Utility for extremely light tracking */
+        .tracking-wider-lx {
+            letter-spacing: 0.1em;
+        }
+        .tracking-widest-lx {
+            letter-spacing: 0.2em;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 right-0 p-8 z-50 mix-blend-multiply flex items-center">
+        <ul class="flex space-x-12 text-[13px] tracking-wider-lx text-primary items-center">
+            <li>
+                <button id="bgm-toggle" class="hover:text-accent transition-colors duration-300 flex items-center gap-1 group">
+                    <svg class="w-4 h-4 text-primary group-hover:text-accent transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="bgm-icon"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.536 8.464a5 5 0 010 7.072M17.657 6.343a8 8 0 010 11.314M10.5 20.25L4.5 15.5H3a1.5 1.5 0 01-1.5-1.5V10A1.5 1.5 0 013 8.5h1.5l6-4.75v16.5z"></path></svg>
+                    Sound <span id="bgm-status" class="w-8 text-left">ON</span>
+                </button>
+            </li>
+            <li><a href="#today" class="hover:text-accent transition-colors duration-300">Today</a></li>
+            <li><a href="#gallery" class="hover:text-accent transition-colors duration-300">Gallery</a></li>
+            <li><a href="#visit" class="hover:text-accent transition-colors duration-300">Visit</a></li>
+        </ul>
+    </nav>
+
+    <!-- 1. Home Section -->
+    <section id="home" class="relative min-h-[90vh] flex flex-col items-center justify-center overflow-hidden pt-12 pb-32">
+        
+        <!-- Hero Background Image (Opacity 15% with Mask) -->
+        <div class="absolute inset-0 z-0 flex items-center justify-center hero-mask pointer-events-none mt-12">
+            <img src="assets/hero.jpg" alt="Ishigaki Ocean Background" class="object-cover w-[110%] h-[110%] opacity-15" id="hero-img">
+        </div>
+
+        <!-- Hero Text Container -->
+        <div class="z-10 flex flex-col items-center justify-center transition-opacity duration-700 w-full px-4" id="hero-text-container">
+            <h1 class="text-[32px] md:text-[44px] font-normal leading-relaxed tracking-[0.1em] text-text text-center mt-32">
+                何も考えなくていい場所が、ここにある。
+            </h1>
+            <p class="mt-8 text-[16px] md:text-[18px] italic font-light tracking-[0.05em] text-muted text-center font-serif">
+                A place where you don't have to think about anything, is right here.
+            </p>
+            
+            <p class="mt-32 text-[14px] md:text-[15px] font-normal leading-[2.4] tracking-[0.1em] text-center max-w-2xl px-4 text-text">
+                波の音だけが、時間を刻む。思考を手放し、ただ青に溶ける。
+            </p>
+            <p class="mt-4 text-[13px] md:text-[14px] italic font-light tracking-[0.05em] text-center max-w-2xl px-4 text-muted font-serif">
+                Only the sound of waves marks the time. Let go of your thoughts and just dissolve into the blue.
+            </p>
+        </div>
+    </section>
+
+    <!-- 2. Today's Ocean Section -->
+    <section id="today" class="min-h-screen flex items-center justify-center py-xl relative bg-background">
+        <div class="w-full max-w-[800px] mx-auto px-4 relative flex flex-col items-center group">
+            
+            <!-- Main Photo -->
+            <div class="relative w-full h-[500px] overflow-hidden bg-surface transition-colors duration-1000">
+                <img src="assets/today.jpg" alt="Today's Ocean" class="w-full h-full object-cover transition-opacity duration-1500" id="today-img">
+            </div>
+
+            <!-- Footer for Photo -->
+            <div class="w-full flex justify-between items-center mt-6">
+                <button id="refresh-btn" class="text-[13px] tracking-wider-lx text-text border-b border-muted hover:border-accent hover:text-accent transition-colors duration-300 pb-1">
+                    別の海を見る
+                </button>
+                <div class="text-[12px] text-muted tracking-wider-lx font-light" id="today-caption">
+                    川平湾 - 午前6時30分
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- 3. Gallery Section -->
+    <section id="gallery" class="min-h-screen py-xl bg-background">
+        <div class="max-w-[1000px] mx-auto px-12 relative">
+            <h2 class="absolute top-0 left-12 text-[14px] text-text tracking-wider-lx">青の記憶</h2>
+            
+            <!-- Irregular Grid -->
+            <div class="mt-32 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[100px] items-center">
+                
+                <!-- Expanded Photo Set -->
+                <div class="fade-in-up flex justify-center w-full">
+                    <img src="assets/gallery1.jpg" alt="Memory" class="w-[300px] h-[400px] object-cover blur-sm transition-all duration-700 hover:blur-none hover:shadow-lg">
+                </div>
+                
+                <div class="fade-in-up flex justify-center w-full mt-32 md:mt-64 lg:mt-32">
+                    <img src="assets/gallery2.jpg" alt="Memory" class="w-[250px] h-[250px] object-cover blur-[3px] transition-all duration-700 hover:blur-none hover:shadow-lg w-full max-w-[250px]">
+                </div>
+                
+                <div class="fade-in-up flex justify-center w-full mt-16 md:mt-24">
+                    <img src="assets/gallery3.jpg" alt="Memory" class="w-[500px] h-[300px] object-cover blur-md transition-all duration-700 hover:blur-none hover:shadow-lg lg:col-span-2">
+                </div>
+
+                <div class="fade-in-up flex justify-center w-full lg:mt-48">
+                    <img src="assets/gallery4.jpg" alt="Memory" class="w-[280px] h-[380px] object-cover blur-sm transition-all duration-700 hover:blur-none hover:shadow-lg">
+                </div>
+
+                <div class="fade-in-up flex justify-center w-full mt-24">
+                    <img src="assets/gallery5.jpg" alt="Memory" class="w-[450px] h-[450px] object-cover blur-[4px] transition-all duration-700 hover:blur-none hover:shadow-lg">
+                </div>
+                
+                <div class="fade-in-up flex justify-center w-full lg:mt-16">
+                    <img src="assets/gallery6.jpg" alt="Memory" class="w-[200px] h-[300px] object-cover blur-sm transition-all duration-700 hover:blur-none hover:shadow-lg">
+                </div>
+
+                <div class="fade-in-up flex justify-center w-full mt-32 md:col-span-2 lg:col-span-3">
+                    <img src="assets/gallery7.jpg" alt="Memory" class="w-full max-w-[900px] h-[400px] md:h-[600px] object-cover blur-[2px] transition-all duration-700 hover:blur-none hover:shadow-lg">
+                </div>
+
+                <div class="fade-in-up flex justify-center w-full md:mt-32">
+                    <img src="assets/gallery8.jpg" alt="Memory" class="w-[320px] h-[420px] object-cover blur-md transition-all duration-700 hover:blur-none hover:shadow-lg">
+                </div>
+
+                <div class="fade-in-up flex justify-center w-full lg:-mt-24 col-span-1 md:col-span-2">
+                    <img src="assets/gallery9.jpg" alt="Memory" class="w-[600px] h-[350px] object-cover blur-[3px] transition-all duration-700 hover:blur-none hover:shadow-lg">
+                </div>
+                
+                <div class="fade-in-up flex justify-center w-full mt-24 lg:mt-48 lg:col-span-3">
+                    <img src="assets/gallery10.jpg" alt="Memory" class="w-[380px] h-[500px] object-cover blur-sm transition-all duration-700 hover:blur-none hover:shadow-lg">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Invitation Section -->
+    <section id="visit" class="min-h-[80vh] flex flex-col items-center justify-center relative bg-background">
+        
+        <h2 class="text-[24px] tracking-wider-lx text-text font-light mb-16">
+            一度、来てみませんか？
+        </h2>
+        
+        <a href="#" class="inline-flex items-center justify-center w-[160px] h-[48px] bg-white border border-primary text-primary text-[13px] tracking-widest-lx transition-all duration-300 hover:bg-surface hover:border-accent">
+            訪れる
+        </a>
+
+        <div class="absolute bottom-12 text-[11px] text-muted tracking-widest-lx">
+            石垣島
+        </div>
+    </section>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // BGM Logic
+            const bgm = new Audio('assets/bgm.mp3');
+            bgm.loop = true;
+            bgm.volume = 0.4; // Soft background volume
+
+            const bgmToggle = document.getElementById('bgm-toggle');
+            const bgmStatus = document.getElementById('bgm-status');
+            const bgmIcon = document.getElementById('bgm-icon');
+            let isPlaying = false;
+            let userInteracted = false;
+
+            const iconVolumesOn = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.536 8.464a5 5 0 010 7.072M17.657 6.343a8 8 0 010 11.314M10.5 20.25L4.5 15.5H3a1.5 1.5 0 01-1.5-1.5V10A1.5 1.5 0 013 8.5h1.5l6-4.75v16.5z"></path>';
+            const iconVolumesOff = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />';
+
+            const updateBgmUI = (playing) => {
+                if (playing) {
+                    bgmStatus.textContent = 'ON';
+                    bgmIcon.innerHTML = iconVolumesOn;
+                } else {
+                    bgmStatus.textContent = 'OFF';
+                    bgmIcon.innerHTML = iconVolumesOff;
+                }
+            };
+
+            const enableAudioContext = () => {
+                if (!userInteracted && !isPlaying && bgmStatus.textContent !== 'OFF') {
+                    bgm.play().then(() => {
+                        isPlaying = true;
+                        updateBgmUI(true);
+                    }).catch(() => {
+                        // Keep quiet if blocked, handled silently
+                    });
+                    userInteracted = true;
+                }
+            };
+
+            // Attempt to play on any scroll or interaction
+            ['click', 'scroll', 'touchstart'].forEach(event => {
+                document.addEventListener(event, () => {
+                    // Only run once
+                    if(!userInteracted) enableAudioContext();
+                }, { once: true, passive: true });
+            });
+
+            // Toggle logic
+            bgmToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                userInteracted = true; // Manual override
+                if (isPlaying) {
+                    bgm.pause();
+                    isPlaying = false;
+                    updateBgmUI(false);
+                } else {
+                    bgm.play();
+                    isPlaying = true;
+                    updateBgmUI(true);
+                }
+            });
+
+            // Parallax scroll effect for Hero Text
+            const heroText = document.getElementById('hero-text-container');
+            const heroImg = document.getElementById('hero-img');
+            
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                if (scrollY < 800) {
+                    // Move text up slightly and fade out
+                    const opacity = Math.max(0, 1 - (scrollY / 400));
+                    const transformY = -(scrollY * 0.2);
+                    heroText.style.opacity = opacity;
+                    heroText.style.transform = `translateY(${transformY}px)`;
+                    
+                    // Subtle image scale
+                    const scale = 1 + (scrollY * 0.0005);
+                    heroImg.style.transform = `scale(${scale})`;
+                }
+            });
+
+            // Intersection Observer for Gallery items (Lazy fade up)
+            const fadeElements = document.querySelectorAll('.fade-in-up');
+            const observerOpts = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOpts);
+
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Today's Ocean Cross-fade Logic
+            const todayImg = document.getElementById('today-img');
+            const refreshBtn = document.getElementById('refresh-btn');
+            const todayCaption = document.getElementById('today-caption');
+            
+            // Assuming these images are available in the folder
+            const oceanImages = [
+                { src: 'assets/today.jpg', caption: '川平湾 - 午前6時30分' },
+                { src: 'assets/gallery6.jpg', caption: '底地ビーチ - 午後4時15分' },
+                { src: 'assets/hero.jpg', caption: '米原ビーチ - 正午' }
+            ];
+            let currentImageIdx = 0;
+
+            refreshBtn.addEventListener('click', () => {
+                // Fade out
+                todayImg.style.opacity = 0;
+                
+                setTimeout(() => {
+                    // Swap image
+                    currentImageIdx = (currentImageIdx + 1) % oceanImages.length;
+                    const nextImg = oceanImages[currentImageIdx];
+                    
+                    todayImg.src = nextImg.src;
+                    todayCaption.textContent = nextImg.caption;
+                    
+                    // Fade in
+                    todayImg.style.opacity = 1;
+                }, 1000); // Wait 1 second before fading in
+            });
+            
+            // Initial Entrance Animation
+            setTimeout(() => {
+                heroText.style.opacity = '1';
+                heroText.classList.add('translate-y-0');
+            }, 100);
+        });
+    </script>
+</body>
+</html>
